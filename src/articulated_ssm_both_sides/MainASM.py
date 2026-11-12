@@ -110,3 +110,8 @@ def write_fit_metrics(asm_fitter_l, asm_fitter_r, output_directory):
         metrics_file.write("MAE, RMSE, m_weight\n")
         metrics_file.write(f"{asm_fitter_l.mae_lm}, {asm_fitter_l.rmse_lm}, {asm_fitter_l.opt_mweight}\n")
         metrics_file.write(f"{asm_fitter_r.mae_lm}, {asm_fitter_r.rmse_lm}, {asm_fitter_r.opt_mweight}\n")
+
+        # Write per-landmark errors.
+        metrics_file.write("\nLandmark, Left, Right\n")
+        for name in asm_fitter_l.landmark_errors:
+            metrics_file.write(f"{name}, {asm_fitter_l.landmark_errors[name]}, {asm_fitter_r.landmark_errors[name]}\n")

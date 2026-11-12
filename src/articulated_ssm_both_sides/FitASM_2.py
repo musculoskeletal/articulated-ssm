@@ -202,6 +202,12 @@ class FitASM:
                                        self.side, xopt1_split, self.fit_data['landmark_handler_l'].sacr)
             opt_landmark_dist = \
                 np.linalg.norm((np.asarray(opt_target_lms_list) - np.asarray(opt_source_lms_list)), axis=1)
+            # Name each error in the same order as the landmark lists.
+            handler = self.fit_data[f'landmark_handler_{self.side[0]}']
+            landmark_names = list(handler.landmark_names_to_fit) + ['Opposite ASIS']
+            if not handler.sacr:
+                landmark_names.append('Opposite PSIS')
+            self.landmark_errors = dict(zip(landmark_names, opt_landmark_dist))
             opt_ssdist = (opt_landmark_dist ** 2).sum()
             mae = np.mean(opt_landmark_dist)
             opt_landmark_rmse = np.sqrt(np.mean(opt_landmark_dist ** 2.0))
