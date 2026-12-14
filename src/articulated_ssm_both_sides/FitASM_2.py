@@ -211,7 +211,7 @@ class FitASM:
             opt_ssdist = (opt_landmark_dist ** 2).sum()
             mae = np.mean(opt_landmark_dist)
             opt_landmark_rmse = np.sqrt(np.mean(opt_landmark_dist ** 2.0))
-            opt_mahalanobis_dist = np.sqrt((xopt1_split[0] ** 2.0).sum())
+            opt_mahalanobis_dist = np.sqrt((xopt1_split[3] ** 2.0).sum())
             print('mae = {}mm rmse = {}mm ssdist = {} mdist = {}'.format(mae, opt_landmark_rmse, opt_ssdist,
                                                                          opt_mahalanobis_dist))
             self.mae_lm = mae
