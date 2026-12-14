@@ -46,13 +46,12 @@ class LandmarkHandler:
         if self.side == 'left':
             self.target_landmarks['right']['ASIS'] = self.target_landmarks_original['right-ASIS']
 
-        if 'SACR' in self.target_landmarks_original:
-            # if sacrum mocap landmark is included
+        has_psis = 'left-PSIS' in self.target_landmarks_original and 'right-PSIS' in self.target_landmarks_original
+        if 'SACR' in self.target_landmarks_original and not has_psis:
+            # Use the sacrum marker if the data has it, unless both PSIS markers are also available.
             self.target_landmarks['sacrum']['SAC'] = self.target_landmarks_original['SACR']
-            if 'PSI' not in self.target_landmarks_original:
-                # if there are no PSIS markers in the data
-                self.sacr = True
-                self.landmark_names_to_fit = ['ASIS', 'SAC', 'LEC', 'MEC', 'malleolus_med', 'malleolus_lat']
+            self.sacr = True
+            self.landmark_names_to_fit = ['ASIS', 'SAC', 'LEC', 'MEC', 'malleolus_med', 'malleolus_lat']
         else:
             if self.side == 'right':
                 self.target_landmarks['left']['PSIS'] = self.target_landmarks_original['left-PSIS']
